@@ -1,5 +1,14 @@
 # svelte-query-params
 
+## 0.3.0
+
+### Minor Changes
+
+- 185233d: Require SvelteKit 3. The `sveltekit` adapter now imports `$app/env` and calls `goto` with `reset: false` in place of `keepFocus` and `noScroll`, so it no longer works on SvelteKit 2. The `svelte` peer range is now `^5.0.0`.
+- 3bb8606: Require Node 22.17 or later. Node 20 has reached end of life and is no longer supported.
+- 7d38c12: Validate with [Standard Schema](https://standardschema.dev) instead of bundled zod and valibot support. Any compliant library works, including zod 3.24+, zod 4, valibot 1 and ArkType, and `zod` and `valibot` are no longer dependencies or peer dependencies. A failed validation now throws a `SchemaValidationError` with the schema's `issues`, in place of `ZodError` or `ValiError`, and async schemas throw. The `ZodValidator` and `ValibotValidator` types are replaced by `SchemaValidator`.
+- a1ebe1a: The `sveltekit` adapter now reads SvelteKit's reactive `page.url` instead of patching `window.history`, so the query params follow every SvelteKit navigation. Rapid updates, such as typing, now make one history entry per burst in place of one per keystroke, and URL changes made by calling `history.pushState` directly are no longer seen. Adapters can opt into this by setting `reactive: true` on their `browser` property.
+
 ## 0.2.5
 
 ### Patch Changes
